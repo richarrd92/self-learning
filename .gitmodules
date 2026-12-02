@@ -1,3 +1,6 @@
 [submodule "system-design"]
 	path = system-design
 	url = https://github.com/richarrd92/system-design.git
+[submodule "leetcode"]
+	path = leetcode
+	url = https://github.com/richarrd92/leetcode.git
