@@ -14,16 +14,35 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.rest_client.client.dtos.TodoDto;
-import com.example.rest_client.client.service.RestClientService;
+import com.example.rest_client.client.service.RestClientServiceV2;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * The client that calls the remote Todo API. There are two ways to provide it;
+ * swap the field type below to choose one.
+ *
+ * 1. RestClientService (imperative): a plain interface implemented by
+ *    RestClientServiceImpl, which builds each request by hand with Spring's
+ *    RestClient. Use it when you need full control over each call, such as
+ *    custom headers, error handling, or response processing per request.
+ *
+ * 2. RestClientServiceV2 (declarative): an interface annotated with
+ *    {@code @HttpExchange}. It has no hand-written implementation; Spring
+ *    generates a proxy at runtime, registered in HttpServiceClientConfig via
+ *    {@code @ImportHttpServices}. Use it to cut boilerplate when the calls are
+ *    plain CRUD mappings to the remote endpoints.
+ *
+ * V2 is used here because these calls are simple CRUD with no special
+ * handling, so the declarative client does the same job with less code.
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/todos")
 public class TodoController {
 
-    private final RestClientService restClientService;
+
+    private final RestClientServiceV2 restClientService;
 
     @GetMapping
     public ResponseEntity<List<TodoDto>> findAll() {
