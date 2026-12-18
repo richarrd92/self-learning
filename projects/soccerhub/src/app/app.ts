@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TeamService } from './team/team-service';
 
@@ -6,26 +6,25 @@ import { TeamService } from './team/team-service';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
   protected readonly title = signal('Soccerhub');
 
-  private teamService = inject(TeamService);
-  protected teams = this.teamService.getTeams();
-  protected status = this.teamService.getStatus();
+  private readonly teamService = inject(TeamService);
+  protected readonly teams = this.teamService.teams;
+  protected readonly status = this.teamService.status;
 
-  // Stored state: the two things we can't work out from anything else
-  private readonly _userInput = signal(''); // raw text, exactly as typed
+  // Stored state: the things we can't work out from anything else
+  protected readonly userInput = signal(''); // raw text, exactly as typed
   private readonly inputEntered = signal(false); // has the user touched the box since the last reset?
+  protected readonly searchText = signal('');
 
   // Derived state: never set by hand
-  protected readonly isBlank = computed(() => this._userInput().trim() === '');
+  protected readonly isLoading = computed(() => this.status() === 'loading');
+  protected readonly isBlank = computed(() => this.userInput().trim() === '');
   protected readonly showBlankError = computed(() => this.inputEntered() && this.isBlank());
-  protected readonly canAdd = computed(() => this.status() !== 'loading' && !this.isBlank());
-
-  protected readonly searchText = signal('');
+  protected readonly canAdd = computed(() => !this.isLoading() && !this.isBlank());
 
   protected readonly visibleTeams = computed(() => {
     const query = this.searchText().trim().toLowerCase();
@@ -41,29 +40,22 @@ export class App implements OnInit {
     this.teamService.loadTeams(this.status() === 'loaded');
   }
 
-  onTeamNameInput(input: HTMLInputElement): void {
-    this._userInput.set(input.value);
+  onTeamNameInput(value: string): void {
+    this.userInput.set(value);
     this.inputEntered.set(true);
   }
 
-  onSearchTeamNameInput(input: HTMLInputElement): void {
-    console.log(input.value);
-    this.searchText.set(input.value);
+  onSearchTeamNameInput(value: string): void {
+    this.searchText.set(value);
   }
 
-  // searchTeams(input: HTMLInputElement): void {
-  //   const query = this._userInput().trim();
-  //   if (!query) return;
-  //   this.teams = this.teamService.searchTeams(query);
-  // }
-
-  addTeam(input: HTMLInputElement): void {
-    const teamName = this._userInput().trim();
+  addTeam(): void {
+    const teamName = this.userInput().trim();
     if (!teamName) return;
     this.teamService.addTeam({ id: Date.now(), name: teamName });
 
-    this._userInput.set('');
-    this.inputEntered.set(false); // back to a fresh form
-    input.value = ''; // the DOM doesn't follow the signal, so clear it too
+    // The input's [value] is bound to userInput, so resetting the signals clears the form
+    this.userInput.set('');
+    this.inputEntered.set(false);
   }
 }

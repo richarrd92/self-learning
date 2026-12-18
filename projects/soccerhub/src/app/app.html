@@ -8,15 +8,16 @@
       id="teamName"
       placeholder="Enter Team Name"
       #teamName
-      (input)="onTeamNameInput(teamName)"
-      [disabled]="status() === 'loading'"
+      [value]="userInput()"
+      (input)="onTeamNameInput(teamName.value)"
+      [disabled]="isLoading()"
       [class.invalid]="showBlankError()"
     />
     @if (showBlankError()) {
       <p style="color: red">Please enter a team name.</p>
     }
   </div>
-  <button (click)="addTeam(teamName)" [disabled]="!canAdd()" class="pill">Add Team</button>
+  <button (click)="addTeam()" [disabled]="!canAdd()" class="pill">Add Team</button>
   @if (status() === 'loaded' || status() === 'error') {
     <!-- simulate failure -->
     <button class="pill" (click)="reloadWithOppositeOutcome()">
@@ -32,8 +33,9 @@
       id="searchTeamName"
       placeholder="Search Teams"
       #searchTeamName
-      (input)="onSearchTeamNameInput(searchTeamName)"
-      [disabled]="status() === 'loading'"
+      [value]="searchText()"
+      (input)="onSearchTeamNameInput(searchTeamName.value)"
+      [disabled]="isLoading()"
     />
   </div>
 </div>
