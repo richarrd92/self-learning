@@ -48,9 +48,7 @@
     @case ('loaded') {
       <div class="pill-group">
         @for (item of visibleTeams(); track item.id) {
-          <a class="pill" href="#">
-            <span>{{ item.name }}</span>
-          </a>
+          <app-team-card [team]="item" />
         } @empty {
           @if(teams().length === 0) {
             <p>There are no teams to display.</p>

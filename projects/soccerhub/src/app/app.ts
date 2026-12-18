@@ -1,10 +1,11 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TeamCard } from './team/team-card';
 import { TeamService } from './team/team-service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, TeamCard],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
