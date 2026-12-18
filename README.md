@@ -15,4 +15,4 @@ Track record of what I've studied, practiced and built since 2024.
 
 ##### Note
 
-- [System Design](https://github.com/richarrd92/system-design) is a git submodule. This is a collection of system design problems, solutions and projects.
+- [System Design](https://github.com/richarrd92/system-design) This is a collection of system design problems, solutions and projects.
