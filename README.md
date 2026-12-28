@@ -9,10 +9,12 @@ Track record of what I've studied, practiced and built since 2024.
 | Backend | [java](java/) · [spring-boot](spring-boot/) · [python](python/) |
 | Data | [sql](sql/) · [dsa](dsa/) |
 | Architecture | [system-design](system-design/) |
+| AI | [ai-engineering](ai-engineering/) |
 | Tools | [docker](docker/) |
 | Coursework | [c++](c++/) |
 
 
 ##### Note
 
-- [System Design](https://github.com/richarrd92/system-design) This is a collection of system design problems, solutions and projects.
+- [System Design](https://github.com/richarrd92/system-design): system design notes, practice problems and projects.
+- [AI Engineering](https://github.com/richarrd92/ai-engineering): notes, exercises and projects from learning to build with LLMs.
