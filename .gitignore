@@ -29,6 +29,3 @@ __pycache__/
 posgress-connection.env
 *.log
 token.js
-
-# Local copy of a folder removed from the repo
-/angular/dev-duel/

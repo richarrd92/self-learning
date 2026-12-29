@@ -4,15 +4,16 @@ Track record of what I've studied, practiced and built since 2024.
 
 | Area | Folders |
 |---|---|
-| Projects | [projects](projects/) |
+| Full-stack | [full-stack](full-stack/) |
 | Frontend | [html](html/) · [tailwind](tailwind/) · [javascript](javascript/) · [react](react/) · [angular](angular/) · [react-native](react-native/) |
 | Backend | [java](java/) · [spring-boot](spring-boot/) · [python](python/) |
-| Data | [sql](sql/) · [dsa](dsa/) |
+| Data | [databases](databases/) · [dsa](dsa/) |
 | Architecture | [system-design](system-design/) |
 | AI | [ai-engineering](ai-engineering/) |
 | Tools | [docker](docker/) |
 | Coursework | [c++](c++/) |
 
+Each folder's README lists what is inside.
 
 ##### Note
 
